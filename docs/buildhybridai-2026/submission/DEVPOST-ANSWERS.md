@@ -16,7 +16,7 @@ Mapped directly to the four **#BuildHybridAI 2026** judging criteria.
   Structured JSON output is enforced identically across both runtimes by passing `inCloudParams.generationConfig = { responseMimeType: 'application/json', responseSchema: params.schema }` alongside `onDeviceParams.promptOptions = { responseConstraint: params.schema }`.
 - **Companion Firebase Services:**
   - **App Check:** Initialized via `initializeAppCheck()` with `CustomProvider` supporting `PUBLIC_FIREBASE_APPCHECK_DEBUG_TOKEN` for local/demo environments.
-  - **Remote Config:** `hybrid_ai_enabled` (kill switch), `cloud_fallback_model` (`gemini-2.5-flash`), `max_on_device_input_chars` (`4000`), and `allow_cloud_escalation` (`true`).
+  - **Remote Config:** `hybrid_ai_enabled` (kill switch), `cloud_fallback_model` (`gemini-3.8-flash`), `max_on_device_input_chars` (`4000`), and `allow_cloud_escalation` (`true`).
 
 ### Privacy, Data-Save, and Failure / Fallback Behaviour
 

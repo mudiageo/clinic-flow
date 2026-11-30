@@ -14,15 +14,15 @@
 
 ---
 
-## 2. Elevator Pitch Variants (For Short Summary / Tweet / Opening)
+## 2. Elevator Pitch / Tagline Variants (<= 120 chars for Devpost)
 
-### Variant A (Clinical & Privacy Focus)
+### Variant A — Clinical & Privacy Focus (114 chars)
 
-> ClinicFlow brings privacy-first hybrid AI to frontline Nigerian primary health centres. Using Firebase AI Logic (`PREFER_ON_DEVICE`) and Chrome Gemini Nano, nurses run sub-second multilingual pre-triage, scan Malaria RDT strips, and generate 4th-grade vernacular care plans—while deterministic on-device PII redaction ensures no patient name, phone number, or address ever reaches the cloud.
+`Zero-latency hybrid AI for rural primary clinics: on-device Gemini Nano triage, PII redaction, and cloud fallback.`
 
-### Variant B (Technical & Resilience Focus)
+### Variant B — Technical & Fallback Focus (116 chars)
 
-> Built on SvelteKit and Firebase AI Logic, ClinicFlow solves the rural clinic connectivity gap with true hybrid inference. Short, sensitive clinical prompts execute offline on Chrome Gemini Nano with JSON schema parity (`responseConstraint`), while complex multimodal or non-Nano browsers seamlessly fall back to Gemini 2.5 Flash in the cloud—governed by Firebase App Check and Remote Config.
+`Offline-first clinic triage on Chrome Gemini Nano with zero-trust PII redaction and Gemini 3.8 Flash cloud fallback.`
 
 ---
 
@@ -43,7 +43,7 @@ For this hackathon, we transformed **ClinicFlow**—our open-source, local-first
 1. **Deterministic On-Device PII Redactor (`src/lib/ai/pii-redactor.ts`):**  
    Before any prompt reaches a model, ClinicFlow deterministically tokenizes patient names, Nigerian phone numbers (`+234`/`080`/`081`/`070`/`090`), clinic record IDs (`CF-*`), and residential addresses into surrogate tokens (`[PATIENT_NAME_1]`, `[PHONE_NUM_1]`). Original identifiers are rehydrated strictly in client memory after inference.
 2. **Hybrid Inference Engine with Dual Schema Parity (`src/lib/ai/hybrid-engine.ts`):**  
-   Uses `InferenceMode.PREFER_ON_DEVICE` via `firebase/ai` (`getAI` + `GoogleAIBackend`), automatically normalizing structured output schemas across Chrome Gemini Nano (`onDeviceParams.promptOptions.responseConstraint`) and Gemini 2.5 Flash (`inCloudParams.generationConfig.responseSchema`). Every result carries live source telemetry (`ON_DEVICE`, `IN_CLOUD`, or `SERVER_FALLBACK`).
+   Uses `InferenceMode.PREFER_ON_DEVICE` via `firebase/ai` (`getAI` + `GoogleAIBackend`), automatically normalizing structured output schemas across Chrome Gemini Nano (`onDeviceParams.promptOptions.responseConstraint`) and Gemini 3.8 Flash (`inCloudParams.generationConfig.responseSchema`). Every result carries live source telemetry (`ON_DEVICE`, `IN_CLOUD`, or `SERVER_FALLBACK`).
 3. **Multilingual Nurse Pre-Triage (`src/lib/components/nurse-pre-triage.svelte`):**  
    Embedded in the nurse registration flow (`/nurse/register`), it parses presenting complaints in Nigerian Pidgin, Yoruba, Hausa, Igbo, or English, computes a suggested Manchester Triage priority, and surfaces clarifying clinical questions—all editable and human-confirmed.
 4. **Multimodal RDT & Prescription Scanner (`src/lib/components/clinical-doc-scanner.svelte`):**  
@@ -66,7 +66,7 @@ Prior to the contest window (tagged at `baseline-pre-buildhybridai-2026`), Clini
 ### What's Next
 
 - Native on-device audio intake as Chrome's multimodal Prompt API expands.
-- Pilot deployment across primary health centres in Edo and Lagos States, Nigeria.
+- Pilot deployment across primary health centres in Edo and Delta States, Nigeria.
 
 ---
 
