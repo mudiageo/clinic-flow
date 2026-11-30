@@ -94,39 +94,48 @@ Prior to the contest window (tagged at `baseline-pre-buildhybridai-2026`), Clini
 
 ---
 
-## 6. Testing Instructions for Judges
+## 6. Testing Instructions for Judges (Copy-Ready)
 
-### Option A: Test On-Device with Chrome Gemini Nano (Desktop Chrome 139+)
+### Option A: Test On-Device with Chrome Gemini Nano (Chrome 158+ Desktop)
 
-1. In Chrome Canary/Dev/Desktop 139+, enable:
-   - `chrome://flags/#prompt-api-for-gemini-nano` -> **Enabled**
-   - `chrome://flags/#optimization-guide-on-device-model` -> **Enabled BypassPerfRequirement**
-2. Restart Chrome, open `chrome://components`, and update **Optimization Guide On Device Model**.
-3. Open `https://clinicflow.mudiageo.tech/login` (or run locally via `pnpm install && pnpm dev`).
-4. Sign in with any seeded demo role (password for all demo accounts: `password123`):
+The Chrome Prompt API is stable as of Chrome 158, so **no `chrome://flags` setup is required**:
+
+1. Open `https://clinicflow.mudiageo.tech/login` in Chrome 158+ Desktop (or run locally via `pnpm install && pnpm dev`).
+2. Switch to the **Web Dashboard** tab and sign in with any seeded demo role (password for all demo accounts: `password123`):
+   - **Admin:** `admin@clinic.com`
    - **Nurse:** `nurse@clinic.com`
    - **Doctor:** `doctor@clinic.com`
-   - **Admin:** `admin@clinic.com`
-5. Go to **`/admin/settings`** to verify **Hybrid AI & Privacy Governance** shows Chrome Gemini Nano readiness and Remote Config policy.
-6. Go to **`/nurse/register`**, enter a complaint in Nigerian Pidgin (e.g. _"Body dey hot since 3 days and pikin dey vomit water"_), and run **Pre-Triage** to observe `ON_DEVICE` inference and PII redaction telemetry.
-7. Go to **`/doctor/consult/[id]`** to test the **Take-Home Care Plan**, **RDT / Document Scanner**, and **Completeness Guard**.
+3. Go to **`/admin/settings`** and scroll to **Hybrid AI Engine & Remote Config Console** to inspect Chrome Gemini Nano readiness, zero-trust PII tokenization status, and Firebase Remote Config policy.
+4. Go to **`/nurse/register`** → **Step 3 (Review)**, type a complaint in Nigerian Pidgin containing sample PII (e.g. _"Amina Bello (08031234567) say body dey hot well well since 3 days, pikin dey vomit water"_), and click **Analyze Pre-Triage** to observe structured extraction, PII redaction, and the live inference source badge (`On-Device` or `Cloud Hybrid`).
+5. Go to **`/doctor`** → open any patient consultation (`/doctor/consult/[id]`) to test **Encounter Completeness Guard**, **OCR Scanner** (`clinical-doc-scanner.svelte`), and **Care Plan** (`patient-care-plan.svelte`).
 
 ### Option B: Test Cloud Fallback
 
-In any standard browser without Gemini Nano enabled, `hybrid-engine.ts` detects unavailability and automatically routes through Firebase AI Logic cloud fallback (`IN_CLOUD` / `SERVER_FALLBACK`) after client-side PII redaction.
+In any browser or environment where Chrome Gemini Nano is unavailable, `hybrid-engine.ts` detects unavailability and automatically routes through Firebase AI Logic cloud fallback (`IN_CLOUD` / `SERVER_FALLBACK` using `gemini-3.8-flash`) after client-side PII redaction.
 
 ---
 
-## 7. Prior-Work Disclosure & Dates
+## 7. How ClinicFlow Meets the Main Technology Requirements (Copy-Ready)
 
-- **Did this project exist before the contest start date?** **Yes** (substantially updated during the contest period).
-- **Pre-hackathon baseline tag:** `baseline-pre-buildhybridai-2026` (commit `9837e94`, `2026-11-26 08:52:32 +0000`).
-- **First in-scope contest commit:** `f8e000d` (`2026-11-27 08:08:00 +0000`).
-- **Summary of new work:** See `EXISTING-APP-DISCLOSURE.md` for the exact file-by-file breakdown.
+> ClinicFlow satisfies the #BuildHybridAI 2026 technical requirements by executing runtime generative AI through the **Firebase AI Logic Web SDK (`firebase/ai`)** configured with `InferenceMode.PREFER_ON_DEVICE` (`src/lib/ai/firebase-client.ts` and `src/lib/ai/hybrid-engine.ts`). When Chrome's built-in **Gemini Nano** Prompt API is available, prompts run 100% locally with zero network egress and structured JSON output via `onDeviceParams.promptOptions.responseConstraint`. When on-device inference is unavailable or multimodal/cloud escalation is needed, Firebase AI Logic automatically falls back to **Gemini 3.8 Flash** (`inCloudParams.generationConfig.responseSchema`) after client-side deterministic PII redaction (`src/lib/ai/pii-redactor.ts`). The integration is backed by **Firebase App Check** (`initializeAppCheck` with `CustomProvider` / debug token support) and **Firebase Remote Config** (`hybrid_ai_enabled`, `cloud_fallback_model`, `max_on_device_input_chars`, `allow_cloud_escalation`).
 
 ---
 
-## 8. Fields You Must Fill Personally on Devpost
+## 8. Prior-Work Disclosure & Start Date (Copy-Ready)
+
+- **Project Start Date (`DD/MM/YY`):** **`13/07/26`** (`13/07/2026`, initial commit `0b2f7e7`)
+- **Pre-Hackathon Baseline Tag:** `baseline-pre-buildhybridai-2026` (`9837e94`, `26/11/26`)
+- **First In-Scope Contest Commit:** `f8e000d` (`27/11/26`)
+
+**Copy-Ready Devpost Answer ("If this project existed before, what already existed vs. what you built/changed during the submission period"):**
+
+> **What already existed (13/07/2026 – 26/11/2026, tagged at `baseline-pre-buildhybridai-2026`):** ClinicFlow was an existing offline-first Primary Health Centre (PHC) queue and medical record PWA built with SvelteKit, Dexie IndexedDB, Better Auth role-based login, and a Paper & Ink UI.
+>
+> **What we built and changed during the #BuildHybridAI 2026 submission period (27/11/2026 – 30/11/2026, commits `f8e000d` onward):** We added the entire **Firebase AI Logic Hybrid Inference architecture** (`firebase` v13.4.0, `src/lib/ai/firebase-client.ts`, `src/lib/ai/hybrid-engine.ts`), **Firebase App Check** and **Remote Config** integration, deterministic **on-device PII redaction & local rehydration** (`src/lib/ai/pii-redactor.ts`), **Multilingual Nurse Pre-Triage** (`nurse-pre-triage.svelte` in `/nurse/register`), **Multimodal RDT & Document Scanner** (`clinical-doc-scanner.svelte` in `/doctor/consult/[id]`), **Vernacular Take-Home Care Plans** (`patient-care-plan.svelte`), **Encounter Completeness Guard** (`completeness-guard.svelte`), **Admin Hybrid AI Policy & Telemetry Console** (`hybrid-ai-console.svelte` in `/admin/settings`), and an **Apache-2.0** root `LICENSE`.
+
+---
+
+## 9. Fields You Must Fill Personally on Devpost
 
 - **Country / Region of Residence**
 - **Submitter Type** (Individual vs. Team — confirm solo or add team members if applicable)
