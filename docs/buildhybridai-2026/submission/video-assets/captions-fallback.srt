@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:07,500
+[NOTE: Adjust timestamps and wording to match your actual spoken narration.]
+In rural Nigerian primary health centres, nurses triage 100 patients a morning over patchy 2G data.
+
+2
+00:00:07,500 --> 00:00:15,000
+Patient names, phone numbers, and addresses are too sensitive to send unredacted to external servers. Meet ClinicFlow for #BuildHybridAI.
+
+3
+00:00:15,000 --> 00:00:30,000
+ClinicFlow already handled offline registration and queue tickets. For this hackathon, we added Firebase AI Logic hybrid inference, PII redaction, triage, scanning, and care plans.
+
+4
+00:00:30,000 --> 00:00:43,000
+Here in Admin Settings, ClinicFlow checks Chrome's built-in Gemini Nano availability and fetches live policies from Firebase Remote Config, protected by App Check.
+
+5
+00:00:43,000 --> 00:00:55,000
+On this browser profile, Gemini Nano is unavailable, so Firebase AI Logic automatically routes through our privacy-hardened cloud fallback.
+
+6
+00:00:55,000 --> 00:01:15,000
+During intake, a nurse types a complaint in Nigerian Pidgin containing the patient's name and phone number. Our deterministic PII redactor strips them into surrogate tokens on-device first.
+
+7
+00:01:15,000 --> 00:01:35,000
+Only anonymized text reaches the cloud fallback to structure the complaint, suggest Manchester Triage priority, and generate follow-up questions for the nurse to confirm.
+
+8
+00:01:35,000 --> 00:01:52,000
+Inside the doctor's consultation view, the Completeness Guard audits the encounter against clinical guidelines, flagging missing pediatric vitals before close.
+
+9
+00:01:52,000 --> 00:02:10,000
+On the Scanner tab, clinicians capture a Malaria RDT cassette or handwritten prescription, extracting structured band status and dosage notes.
+
+10
+00:02:10,000 --> 00:02:35,000
+Finally, the Take-Home Care Plan translates complex diagnoses into 4th-grade reading level instructions in Nigerian Pidgin, Yoruba, Hausa, or Igbo—ready for low-ink printing.
+
+11
+00:02:35,000 --> 00:02:45,000
+ClinicFlow: zero-latency, privacy-first hybrid AI for frontline healthcare. Open source under Apache-2.0 at clinicflow.mudiageo.tech.
